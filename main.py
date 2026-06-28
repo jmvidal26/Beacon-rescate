@@ -108,7 +108,7 @@ class MonitorWifiHotspot:
             # Obtener IP local real para detectar el segmento exacto
             hostname = socket.gethostname()
             local_ip = socket.gethostbyname(hostname)
-            segmento = ".".join(local_ip.split('.')[:-1]) # Detecta 192.168.137 o el que sea
+            segmento = ".".join(local_ip.split('.')[:-1]) 
             
             # Barrido forzado
             for i in range(2, 255):
