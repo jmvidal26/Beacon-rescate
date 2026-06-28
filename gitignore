@@ -1,0 +1,12 @@
+# Ignorar base de datos y entornos virtuales
+*.db
+*.db-shm
+*.db-wal
+.venv/
+__pycache__/
+*.pyc
+.kivy/
+.buildozer/
+build/
+.vscode/
+
