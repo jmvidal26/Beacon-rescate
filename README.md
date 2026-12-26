@@ -1,16 +1,27 @@
-# BeaconRescate - Sistema de Triangulación BLE Offline
+# Beacon-rescate
 
-Sistema de rastreo y localización de víctimas en zonas de desastre estructural. Utiliza Bluetooth Low Energy (BLE) y cálculos de proximidad a bajo nivel (C) integrados en una interfaz móvil (Python/Kivy) para operar sin necesidad de conexión a internet o redes celulares.
+Prototipo en Python y Kivy para estimación básica de proximidad mediante Bluetooth Low Energy (BLE) y barrido de red Wi-Fi local, con almacenamiento local en SQLite y visualización de radar.
 
-## Arquitectura
-- **Frontend/Móvil:** Kivy (Compilado a APK nativo)
-- **Lógica Matemática:** C (Vía Cython para máxima velocidad)
-- **Base de Datos:** SQLite (Modo WAL) local.
+## Archivos del repositorio
 
-## Requisitos Previos para Desarrollo (Windows/Linux)
-Si utilizas Windows, debes ejecutar este entorno dentro de **WSL (Ubuntu)**.
+- `main.py`: Prototipo en Python/Kivy (`RescatistaApp`) que incluye:
+  - Estimación y suavizado de distancia para RSSI BLE y respuesta Wi-Fi.
+  - Escáner BLE nativo para Android (`BLEScannerAndroid`).
+  - Monitor de red Wi-Fi local (`MonitorWifiHotspot`).
+  - Base de datos SQLite en modo WAL (`local_rescate_unificado.db`).
+  - Widget gráfico de radar (`RadarMapaWidget`).
+- `requirements.txt`: Dependencias declaradas:
+  - `kivy==2.3.0`
+  - `cython==3.0.10`
+  - `buildozer==1.5.0`
 
-1. Instala las dependencias del sistema operativo:
-   ```bash
-   sudo apt update
-   sudo apt install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev
+## Nota sobre el estado actual
+
+Este repositorio contiene actualmente únicamente `main.py` y `requirements.txt`. Los módulos en C/Cython y el archivo `buildozer.spec` no se encuentran en el repositorio.
+
+## Ejecución básica
+
+```bash
+pip install -r requirements.txt
+python main.py
+```
